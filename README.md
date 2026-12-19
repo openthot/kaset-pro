@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="docs/logo.png" width="128" height="128" alt="Kaset Pro logo">
+</p>
+
 <h1 align="center">Kaset Pro</h1>
 
-<p align="center">A native macOS client for YouTube Music and YouTube with offline music downloads, built with Swift and SwiftUI.</p>
+<p align="center">A native macOS YouTube Music and YouTube client with offline downloads, AutoMix crossfading, and an Apple Music style interface, built with Swift and SwiftUI.</p>
 
 <table>
   <tr>
@@ -13,64 +17,51 @@
   </tr>
 </table>
 
-## What Kaset Pro adds
+## Highlights
 
-Kaset Pro builds on [Kaset](https://github.com/sozercan/kaset) by adding local M4A downloads and offline playback.
+- **Offline music downloads.** Save songs, albums, and playlists as local M4A files from any track menu, playlist header, or the player bar.
+- **Offline playback.** Play downloaded music with `AVAudioPlayer` when you have no internet connection or no active sign-in, while preserving Equalizer, media keys, Control Center Now Playing, queue controls, and lyrics.
+- **AutoMix crossfade.** Smoothly blend between queued tracks using dual-deck equal-power crossfading (`2s` to `12s`), toggled from the full-screen player or Settings under Music.
+- **Apple Music style player and lyrics.** Left-aligned `32pt` synced lyrics with hover seeking and edge fade masks, a saturated blurred artwork backdrop, and a crimson (`#FA233B`) palette and app icon.
+- **Downloads manager and storage controls.** Browse, search, shuffle, play, and delete offline tracks in the Downloads sidebar section and monitor disk usage in Settings.
 
-- **Offline downloads.** Download individual songs, full albums, or playlists from track menus, playlist headers, or the player bar.
-- **Local M4A playback.** Play downloaded tracks with `AVAudioPlayer` without an internet connection or an active sign-in.
-- **Downloads view.** Browse, search, shuffle, play, and delete downloaded tracks in the Downloads sidebar section.
-- **Seamless integration.** Equalizer, Control Center Now Playing, media keys, queue management, and lyrics work identically for local and streamed tracks.
-- **Storage management.** Track disk usage and clear all downloads in Settings under Music.
-
-## Features from Kaset
+## Core capabilities
 
 ### Music and video
 
-- **Native macOS interface.** Apple Music style layout with Liquid Glass player bars, sidebar navigation, and a Music or YouTube source toggle.
-- **YouTube Music playback.** Plays DRM-protected YouTube Music streams using your signed-in session.
-- **[YouTube support](docs/youtube.md).** Browse recommendations, search, subscriptions, Shorts, Watch Later, history, comments, and video playback with captions, quality selection, and picture in picture.
+- **Native macOS layout.** Liquid Glass player bar, sidebar navigation, and a toggle between YouTube Music and regular YouTube.
+- **YouTube Music playback.** Streams YouTube Music content using your signed-in account.
+- **[YouTube support](docs/youtube.md).** Browse recommendations, search, subscriptions, Shorts, Watch Later, history, and comments, with native controls, captions, quality selection, and picture in picture.
 
-### Playback
+### Playback and audio
 
-- **Equalizer.** System-wide 6-band parametric EQ with presets applied to Kaset's audio output.
+- **Equalizer.** System-wide 6-band parametric EQ with presets applied to both streamed and offline audio output.
 - **Lyrics.** Plain and synced line-by-line lyrics, with on-device explanations and mood analysis on macOS 26 or later.
-- **Queue management.** View, reorder, shuffle, and clear the playback queue.
-- **Smart Shuffle.** Blends recommended tracks into the queue at a configurable interval.
-- **Background audio.** Playback continues when you close the window and stops when you quit.
-- **Track notifications.** System notifications with track artwork when a new song starts.
+- **Queue and Smart Shuffle.** Reorder, shuffle, or clear the queue, or enable Smart Shuffle to interleave recommended tracks.
+- **Background audio and notifications.** Playback continues when you close the window and sends track notifications with cover art.
 
-### Library and discovery
+### Library, discovery, and automation
 
-- **Library access.** Browse playlists, liked songs, and subscribed podcasts, and create or edit your own playlists.
-- **Explore.** Browse new releases, charts, and moods and genres.
-- **Podcasts.** Listen to podcasts with episode progress tracking.
-- **Search and history.** Find songs, albums, artists, playlists, and podcasts, and revisit recently played tracks.
-
-### macOS integration and automation
-
-- **System controls.** Now Playing in Control Center, media keys, Dock menu controls, Force Touch haptics, and the native share sheet.
-- **Apple Intelligence.** On-device natural language commands, lyrics explanations, and playlist refinement on macOS 26 or later.
-- **[Keyboard shortcuts](docs/keyboard-shortcuts.md).** Keyboard control for playback and navigation.
-- **Localization.** Available in 18 languages under Settings, General, Language.
-- **[Extensions](docs/extensions.md) and [Open in Kaset](docs/browser-extension.md).** Load WebKit extensions such as uBlock Origin Lite and SponsorBlock, or send links from Chrome and Safari.
-- **[URL scheme](docs/url-scheme.md), [Shortcuts](docs/shortcuts.md), and [AppleScript](docs/applescript.md).** Open tracks with `kaset://play?v=VIDEO_ID` and automate playback with Siri, Spotlight, Raycast, or Alfred.
+- **Library and discovery.** Browse playlists, liked songs, subscribed podcasts, Explore, Charts, Moods and Genres, Search, and History, and create or edit playlists.
+- **System integration.** Control Center Now Playing, media keys, Dock menu controls, Force Touch haptics, native share sheet, and 18 languages.
+- **Apple Intelligence.** Natural language commands, lyrics explanations, and playlist refinement on macOS 26 or later.
+- **Extensions and scripting.** WebKit extensions ([Extensions](docs/extensions.md)), [Open in Kaset](docs/browser-extension.md) for Chrome and Safari, `kaset://` [URL scheme](docs/url-scheme.md), [Shortcuts and Siri](docs/shortcuts.md), [AppleScript](docs/applescript.md), and [keyboard shortcuts](docs/keyboard-shortcuts.md).
 
 ## Requirements
 
 - macOS 15.4 or later
 - macOS 26.0 or later for Apple Intelligence
-- Google account for YouTube Music and YouTube personalization (downloaded music plays offline without sign-in)
+- Google account for personalized YouTube Music and YouTube content (downloaded music plays offline without sign-in)
 
 ## Installation
 
-1. Open the [Actions](https://github.com/openthot/kaset-pro/actions) tab and select the latest **Dev Build** workflow run, or check [Releases](https://github.com/openthot/kaset-pro/releases).
+1. Open the [Actions](https://github.com/openthot/kaset-pro/actions) tab and open the latest **Dev Build** workflow run.
 2. Download the `kaset-dev` artifact and open `kaset-dev.dmg`.
 3. Drag `Kaset.app` into your `Applications` folder.
 
-### Opening the app for the first time
+### First launch
 
-Dev builds are ad-hoc signed rather than notarized by Apple, so macOS warns on first launch. Use one of these steps once:
+Dev builds are ad-hoc signed rather than notarized by Apple, so macOS warns on first launch. Use either step once:
 
 1. Try to open Kaset, click **Done**, open **System Settings**, go to **Privacy & Security**, and click **Open Anyway**.
 2. Or run this command in Terminal:
@@ -88,11 +79,11 @@ swift test --skip KasetUITests --no-parallel
 ./Scripts/build-app.sh release
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture notes and coding rules.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for project structure and coding rules.
 
 ## Credits
 
-Kaset Pro is a fork of [sozercan/kaset](https://github.com/sozercan/kaset). All core architecture, YouTube Music and YouTube API clients, UI design, equalizer, lyrics, and macOS integrations were created by [Sertaç Özercan](https://github.com/sozercan) and the [Kaset contributors](https://github.com/sozercan/kaset/graphs/contributors).
+Kaset Pro is built on top of [sozercan/kaset](https://github.com/sozercan/kaset). Thank you to [Sertaç Özercan](https://github.com/sozercan) and the [Kaset contributors](https://github.com/sozercan/kaset/graphs/contributors) for creating the original macOS client, InnerTube API layer, equalizer, lyrics engine, and system integrations.
 
 ## Disclaimer
 
