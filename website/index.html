@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kaset Pro: YouTube Music and YouTube for Mac</title>
-  <meta name="description" content="Kaset Pro is a free, open source macOS client for YouTube Music and YouTube with offline M4A downloads, AutoMix crossfading, and an Apple Music style interface.">
+  <title>Kaset — YouTube Music and YouTube for Mac</title>
+  <meta name="description" content="Kaset is a free, open source, native macOS app for YouTube Music and YouTube. Side A plays YouTube Music. Side B plays YouTube. Built in Swift with Liquid Glass, media keys, Control Center, lyrics, an equalizer, and AppleScript.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://openthot.github.io/kaset-pro/">
+  <link rel="canonical" href="https://sozercan.github.io/kaset/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kaset Pro: YouTube Music and YouTube for Mac">
-  <meta property="og:description" content="Offline M4A downloads, AutoMix crossfading, and Apple Music style synced lyrics in a native Mac app.">
-  <meta property="og:image" content="https://openthot.github.io/kaset-pro/assets/logo.png">
-  <meta property="og:url" content="https://openthot.github.io/kaset-pro/">
+  <meta property="og:title" content="Kaset — YouTube Music and YouTube for Mac">
+  <meta property="og:description" content="Two sides. One Mac app. Side A plays YouTube Music. Side B plays YouTube.">
+  <meta property="og:image" content="https://sozercan.github.io/kaset/assets/og.jpg">
+  <meta property="og:url" content="https://sozercan.github.io/kaset/">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,46 +25,52 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Kaset Pro home">
-      <img src="assets/logo.png" width="24" height="24" alt="" style="border-radius: 6px;">
-      Kaset Pro
+    <a class="brand" href="#top" aria-label="Kaset home">
+      <svg viewBox="0 0 40 26" aria-hidden="true">
+        <rect width="40" height="26" rx="6"/>
+        <rect class="w" x="5" y="5" width="30" height="11" rx="3"/>
+        <circle class="h" cx="12" cy="10.5" r="3"/>
+        <circle class="h" cx="28" cy="10.5" r="3"/>
+        <rect class="w" x="12" y="19" width="16" height="3" rx="1.5"/>
+      </svg>
+      Kaset
     </a>
     <nav class="nav-links" aria-label="Page">
       <a href="#side-a">Music</a>
       <a href="#side-b">YouTube</a>
       <a href="#mac">Mac</a>
-      <a href="https://github.com/openthot/kaset-pro" rel="noopener">GitHub</a>
+      <a href="https://github.com/sozercan/kaset" rel="noopener">GitHub</a>
     </nav>
-    <a class="nav-cta" href="https://github.com/openthot/kaset-pro/releases/latest" data-download>Download</a>
+    <a class="nav-cta" href="https://github.com/sozercan/kaset/releases/latest" data-download>Download</a>
   </div>
 </header>
 
 <main id="top">
 
   <section class="hero">
-    <p class="eyebrow">Kaset Pro</p>
-    <h1>Two sides.<br>Now offline.</h1>
+    <p class="eyebrow">Kaset</p>
+    <h1>Two sides.<br>One Mac app.</h1>
     <p class="subhead">
       YouTube Music on Side A. YouTube on Side B.<br class="wide">
-      Native macOS playback with offline M4A downloads and AutoMix crossfading.
+      A native macOS app for both. Free and open source.
     </p>
     <div class="cta-row">
-      <a class="button" href="https://github.com/openthot/kaset-pro/releases/latest" data-download>Download <span data-version-short></span></a>
-      <a class="link" href="https://github.com/openthot/kaset-pro/releases" rel="noopener">Release notes<span aria-hidden="true"> ›</span></a>
+      <a class="button" href="https://github.com/sozercan/kaset/releases/latest" data-download>Download <span data-version-short></span></a>
+      <a class="link" href="https://github.com/sozercan/kaset/releases" rel="noopener">Release notes<span aria-hidden="true"> ›</span></a>
     </div>
     <div class="cmds">
       <div class="cmd glass">
-        <span class="cmd-label">Clear quarantine after installing</span>
-        <code>xattr -dr com.apple.quarantine /Applications/Kaset.app</code>
-        <button class="copy" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Kaset.app" aria-label="Copy xattr command">Copy</button>
+        <span class="cmd-label">Downloaded by hand? Clear quarantine first</span>
+        <code>xattr -cr /Applications/Kaset.app</code>
+        <button class="copy" type="button" data-copy="xattr -cr /Applications/Kaset.app" aria-label="Copy xattr command">Copy</button>
       </div>
       <div class="cmd glass">
-        <span class="cmd-label">Source repository</span>
-        <code>git clone https://github.com/openthot/kaset-pro.git</code>
-        <button class="copy" type="button" data-copy="git clone https://github.com/openthot/kaset-pro.git" aria-label="Copy git clone command">Copy</button>
+        <span class="cmd-label">Homebrew</span>
+        <code>brew install sozercan/repo/kaset</code>
+        <button class="copy" type="button" data-copy="brew install sozercan/repo/kaset" aria-label="Copy Homebrew command">Copy</button>
       </div>
     </div>
-    <p class="fine">Requires macOS 15.4 or later. Kaset Pro is ad-hoc signed rather than notarized with an Apple Developer ID.</p>
+    <p class="fine">Requires macOS 15.4 or later. Kaset isn't signed with an Apple Developer ID yet. Homebrew clears the quarantine flag for you.</p>
     <p class="visually-hidden" role="status" id="copy-status"></p>
 
     <div class="stage">
@@ -187,29 +193,29 @@
     </div>
     <div class="tiles">
       <article class="tile glass">
-        <h3>Offline M4A downloads.</h3>
-        <p>Save songs, albums, and playlists locally and play them without an internet connection.</p>
+        <h3>Lyrics that keep time.</h3>
+        <p>Synced lyrics light up line by line as the song plays.</p>
         <div class="demo lyrics" aria-hidden="true">
-          <span>Offline Library</span>
-          <span class="now">Ready without Wi-Fi</span>
-          <span>M4A local playback</span>
+          <span>Is this the real life?</span>
+          <span class="now">Is this just fantasy?</span>
+          <span>Caught in a landslide</span>
         </div>
       </article>
       <article class="tile glass">
-        <h3>AutoMix and equalizer.</h3>
-        <p>Equal-power crossfading between queued tracks alongside a 6-band parametric EQ.</p>
+        <h3>A real equalizer.</h3>
+        <p>Six bands with presets, applied to the audio output itself.</p>
         <div class="demo eq" aria-hidden="true">
           <i style="--v:.62"></i><i style="--v:.74"></i><i style="--v:.5"></i><i style="--v:.42"></i><i style="--v:.58"></i><i style="--v:.8"></i>
           <div class="eq-labels"><span>60</span><span>150</span><span>400</span><span>1k</span><span>2.4k</span><span>15k</span></div>
         </div>
       </article>
       <article class="tile glass">
-        <h3>Apple Music style lyrics.</h3>
-        <p>Left-aligned 32pt synced lyrics with click-to-seek and a saturated artwork backdrop.</p>
+        <h3>Queue and smart shuffle.</h3>
+        <p>Reorder what plays next, or let Kaset blend in suggestions based on what's playing.</p>
         <div class="demo queue" aria-hidden="true">
-          <span class="q-now">Is this just fantasy?</span>
-          <span>Caught in a landslide</span>
-          <span>No escape from reality</span>
+          <span class="q-now">Bohemian Rhapsody</span>
+          <span>Under Pressure</span>
+          <span>Radio Ga Ga <em>Suggested</em></span>
         </div>
       </article>
     </div>
@@ -285,16 +291,15 @@ end tell</code></pre>
 </main>
 
 <footer class="footer">
-  <p>Kaset Pro is built on <a href="https://github.com/sozercan/kaset" rel="noopener">Kaset</a> by <a href="https://github.com/sozercan" rel="noopener">Sertaç Özercan</a> and contributors under the MIT license.</p>
+  <p>Made by <a href="https://github.com/sozercan" rel="noopener">Sertaç Özercan</a> and contributors under the MIT license.</p>
   <p class="footer-links">
-    <a href="https://github.com/openthot/kaset-pro" rel="noopener">Source</a>
-    <a href="https://github.com/openthot/kaset-pro/releases" rel="noopener">Releases</a>
-    <a href="https://github.com/openthot/kaset-pro/blob/main/docs/keyboard-shortcuts.md" rel="noopener">Shortcuts</a>
-    <a href="https://github.com/openthot/kaset-pro/blob/main/docs/extensions.md" rel="noopener">Extensions</a>
-    <a href="https://github.com/openthot/kaset-pro/blob/main/docs/applescript.md" rel="noopener">AppleScript</a>
-    <a href="https://github.com/sozercan/kaset" rel="noopener">Original Kaset</a>
+    <a href="https://github.com/sozercan/kaset" rel="noopener">Source</a>
+    <a href="https://github.com/sozercan/kaset/blob/main/docs/keyboard-shortcuts.md" rel="noopener">Shortcuts</a>
+    <a href="https://github.com/sozercan/kaset/blob/main/docs/extensions.md" rel="noopener">Extensions</a>
+    <a href="https://github.com/sozercan/kaset/blob/main/docs/applescript.md" rel="noopener">AppleScript</a>
+    <a href="https://github.com/sozercan/kaset/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a>
   </p>
-  <p class="disclaimer">Kaset Pro is an unofficial application and is not affiliated with YouTube or Google. YouTube, YouTube Music, and the YouTube logo are trademarks of Google LLC.</p>
+  <p class="disclaimer">Kaset is an unofficial application and is not affiliated with YouTube or Google. YouTube, YouTube Music, and the YouTube logo are trademarks of Google LLC.</p>
 </footer>
 
 <script src="script.js" defer></script>
