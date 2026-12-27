@@ -14,7 +14,7 @@ enum WhatsNewProvider {
                     subtitle: "Browse public music and videos without signing in"
                 ),
             ]),
-            learnMoreURL: URL(string: "https://github.com/sozercan/kaset/releases")
+            learnMoreURL: URL(string: "https://github.com/openthot/kaset-pro/releases")
         ),
     ]
 
@@ -45,7 +45,7 @@ enum WhatsNewProvider {
     }
 
     private static func fetchRelease(tag: String, session: URLSession) async -> WhatsNew? {
-        guard let url = URL(string: "https://api.github.com/repos/sozercan/kaset/releases/tags/\(tag)") else { return nil }
+        guard let url = URL(string: "https://api.github.com/repos/openthot/kaset-pro/releases/tags/\(tag)") else { return nil }
         var request = URLRequest(url: url, timeoutInterval: 10)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         guard let (data, response) = try? await session.data(for: request),

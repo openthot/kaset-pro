@@ -114,8 +114,11 @@ struct GeneralSettingsView: View {
             Toggle("Automatically check for updates", isOn: $updater.automaticChecksEnabled)
             let lastCheck = self.updaterService.lastUpdateCheckDate.map { String(localized: "Last checked: \($0, format: .relative(presentation: .named))") }
             Self.row(String(localized: "Software Update"), lastCheck ?? String(localized: "Never checked")) {
-                Button(String(localized: "Check Now")) { self.updaterService.checkForUpdates() }
-                    .disabled(!self.updaterService.canCheckForUpdates)
+                HStack(spacing: 8) {
+                    Button(String(localized: "Changelogs")) { self.updaterService.showChangelogs() }
+                    Button(String(localized: "Check Now")) { self.updaterService.checkForUpdates() }
+                        .disabled(!self.updaterService.canCheckForUpdates)
+                }
             }
         }
     }
@@ -123,7 +126,7 @@ struct GeneralSettingsView: View {
     private var aboutSection: some View {
         Section(String(localized: "About")) {
             LabeledContent(String(localized: "Version"), value: Self.appVersion)
-            if let url = URL(string: "https://github.com/sozercan/kaset") {
+            if let url = URL(string: "https://github.com/openthot/kaset-pro") {
                 Link(destination: url) {
                     HStack {
                         Text(String(localized: "GitHub"))

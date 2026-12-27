@@ -22,6 +22,7 @@ struct KasetCommands: Commands {
         CommandGroup(after: .appInfo) {
             Button(String(localized: "Check for Updates...")) { self.services.updater.checkForUpdates() }
                 .disabled(!self.services.updater.canCheckForUpdates)
+            Button(String(localized: "View Changelogs...")) { self.services.updater.showChangelogs() }
             Divider()
             Button(String(localized: "What's New in Kaset")) {
                 Task { await self.model.presentWhatsNew(respectingPresentedVersions: false) }

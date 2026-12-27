@@ -52,6 +52,10 @@ struct MainWindow: View {
             }
             .withoutDeepColor()
         }
+        .sheet(isPresented: Bindable(self.model.services.updater).isPresentingUpdateSheet) {
+            UpdateSheetView(updater: self.model.services.updater)
+                .withoutDeepColor()
+        }
         .environment(\.navigationSwipeBackSuspended, self.showsCommandBar)
         .overlay { self.commandBarOverlay }
         .overlay(alignment: .top) {
