@@ -2,14 +2,10 @@ import AVFoundation
 import Foundation
 
 @MainActor
-protocol LocalAudioPlaying: AnyObject {
+protocol LocalAudioPlaying: MusicOutput {
     var isActive: Bool { get }
     func load(url: URL, videoId: String, startAt: TimeInterval, playing: Bool, volume: Double) -> Bool
     func crossfadeTo(url: URL, videoId: String, duration: TimeInterval, volume: Double) -> Bool
-    func play()
-    func pause()
-    func seek(to time: TimeInterval)
-    func setVolume(_ volume: Double)
     func stop()
 }
 

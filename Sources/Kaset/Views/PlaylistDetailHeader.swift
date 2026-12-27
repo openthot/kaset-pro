@@ -30,7 +30,7 @@ struct PlaylistDetailHeader: View {
                 Text(self.metadataText)
                     .font(.body)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.artworkSecondary)
                     .padding(.top, 6)
                 ViewThatFits(in: .horizontal) {
                     self.actions(showsPlayTitle: true, showsTitles: true)
@@ -54,7 +54,7 @@ struct PlaylistDetailHeader: View {
                 .overlay {
                     Image(systemName: "music.note.list")
                         .font(.system(size: 40))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.artworkSecondary)
                 }
         }
         .frame(width: 232, height: 232)
@@ -66,7 +66,7 @@ struct PlaylistDetailHeader: View {
     private var authorView: some View {
         let artists = TrackArtistSubtitle.cleaned(self.detail.author).map { [$0] }
             ?? TrackArtistSubtitle.unique(self.detail.tracks.flatMap(\.artists))
-        let separatorStyle = self.detail.isAlbum ? AnyShapeStyle(PackageResourceLookup.brandAccent) : AnyShapeStyle(.secondary)
+        let separatorStyle = self.detail.isAlbum ? AnyShapeStyle(.artworkAccent) : AnyShapeStyle(.artworkSecondary)
         if !artists.isEmpty {
             HStack(spacing: 0) {
                 ForEach(Array(artists.enumerated()), id: \.offset) { index, artist in
@@ -76,7 +76,7 @@ struct PlaylistDetailHeader: View {
                         }
                         .buttonStyle(.plain)
                     } else {
-                        Text(artist.name).font(.largeTitle).foregroundStyle(.secondary)
+                        Text(artist.name).font(.largeTitle).foregroundStyle(.artworkSecondary)
                     }
                     if index < artists.count - 1 {
                         Text(verbatim: ", ").font(.largeTitle).foregroundStyle(separatorStyle)
@@ -119,7 +119,7 @@ struct PlaylistDetailHeader: View {
     @ViewBuilder
     private func playbackActions(showsPlayTitle: Bool, showsTitles: Bool) -> some View {
         let tracks = self.playableTracks
-        self.button(String(localized: "Play"), "play.fill", showsTitle: showsPlayTitle, minWidth: showsPlayTitle ? 96 : nil, action: self.onPlay)
+        self.button(String(localized: "Play"), "play.fill", showsTitle: showsPlayTitle, minWidth: showsPlayTitle ? 96 : nil, isProminent: true, action: self.onPlay)
             .disabled(tracks.isEmpty)
         self.button(String(localized: "Play Next"), "text.insert", showsTitle: showsTitles) {
             self.playerService.queueEditor.insertNextInQueue(tracks)
@@ -186,6 +186,7 @@ struct PlaylistDetailHeader: View {
         _ systemImage: String,
         showsTitle: Bool,
         minWidth: CGFloat? = nil,
+        isProminent: Bool = false,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
@@ -198,7 +199,7 @@ struct PlaylistDetailHeader: View {
             }
             .frame(minWidth: minWidth)
         }
-        .buttonStyle(.bordered)
+        .artworkButton(isProminent: isProminent)
         .controlSize(.large)
     }
 

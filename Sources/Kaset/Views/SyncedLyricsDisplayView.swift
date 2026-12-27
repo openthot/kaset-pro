@@ -95,12 +95,12 @@ struct SyncedLineView: View {
                     weight: self.status == .current ? .bold : .semibold,
                     design: .default
                 ))
-                .foregroundStyle(.primary)
+                .foregroundStyle(self.status == .current ? .artworkPrimary : (self.status == .previous ? .artworkSecondary : .artworkTertiary))
 
             if SettingsManager.shared.romanizationEnabled, let romaji = Romanizer.romanize(self.line.text) {
                 Text(romaji)
                     .font(.system(size: self.status == .current ? 19 : 15, weight: .medium, design: .default))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(self.status == .current ? .artworkSecondary : .artworkTertiary)
                     .opacity(self.status == .current ? 0.85 : 0.6)
             }
         }
